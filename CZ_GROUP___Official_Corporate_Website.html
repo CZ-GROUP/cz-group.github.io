@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CZ GROUP — Official Corporate Website</title>
+  <meta name="description" content="CZ Group merupakan ekosistem bisnis yang berfokus pada pengembangan produk teknologi, distribusi produk digital, layanan berbasis teknologi, serta solusi digital terintegrasi." />
+  <meta name="keywords" content="CZ Group, CZ, CZID Product, CZID Digital, CZID Server, CZ Trip, Technology, Digital, Innovation" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0B1528',
+              dark: '#07101F',
+              soft: '#16233B',
+            },
+            accent: {
+              DEFAULT: '#0071E3',
+              hover: '#005BB5',
+            },
+            skyaccent: '#0EA5E9',
+            slatebg: '#F5F7FA',
+          },
+          boxShadow: {
+            soft: '0 4px 20px rgba(11, 21, 40, 0.04)',
+            card: '0 14px 36px rgba(11, 21, 40, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth FAQ accordion animation */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+    }
+
+    /* Smooth modal animation */
+    .modal-panel {
+      transform: translateY(16px) scale(0.98);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-accent/15 selection:text-accent">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[3000] pointer-events-none opacity-0 transition-opacity duration-300">
+    <div class="bg-navy text-white text-sm font-medium px-5 py-3 rounded-full shadow-2xl border border-white/10 flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-skyaccent"></span>
+      <span id="toastMessage">Berhasil disalin ke clipboard.</span>
+    </div>
+  </div>
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
+      <!-- Brand Badge & Title -->
+      <a href="#home" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-navy">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-navy to-accent text-white flex items-center justify-center text-xs font-extrabold tracking-wider shadow-sm">
+          CZ
+        </span>
+        <span>CZ GROUP</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="#home" class="text-sm font-medium text-slate-600 hover:text-accent transition-colors">Home</a>
+        <a href="#about" class="text-sm font-medium text-slate-600 hover:text-accent transition-colors">About Us</a>
+        <a href="#business" class="text-sm font-medium text-slate-600 hover:text-accent transition-colors">Our Business</a>
+        <a href="#services" class="text-sm font-medium text-slate-600 hover:text-accent transition-colors">Our Services</a>
+        <a href="#achievements" class="text-sm font-medium text-slate-600 hover:text-accent transition-colors">Achievements</a>
+        <a href="#team" class="text-sm font-medium text-slate-600 hover:text-accent transition-colors">Team</a>
+        <a href="#development" class="text-sm font-medium text-slate-600 hover:text-accent transition-colors">Development</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-full bg-navy text-white text-sm font-semibold hover:bg-accent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="hamburgerBtn" class="lg:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition-colors" aria-label="Buka Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-5 pt-2 pb-6 space-y-1.5">
+      <a href="#home" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">Home</a>
+      <a href="#about" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">About Us</a>
+      <a href="#business" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">Our Business</a>
+      <a href="#services" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">Our Services</a>
+      <a href="#achievements" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">Achievements</a>
+      <a href="#team" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">Team</a>
+      <a href="#development" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">Development</a>
+      <a href="#faq" class="block py-2.5 text-base font-medium text-slate-800 hover:text-accent">FAQ</a>
+      <a href="#contact" class="block mt-3 text-center py-3 rounded-full bg-navy text-white text-sm font-semibold">Contact</a>
+    </div>
+  </header>
+
+  <!-- 2. HOME / HERO -->
+  <section id="home" class="relative overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-24 bg-[radial-gradient(circle_at_50%_0%,rgba(14,165,233,0.10)_0%,rgba(255,255,255,0)_60%)]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent bg-accent/10 px-4 py-1.5 rounded-full mb-6">
+        EST. 2026 &bull; Technology. Digital. Innovation.
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-[4.1rem] font-bold tracking-[-0.035em] leading-[1.08] text-navy max-w-4xl mx-auto mb-6">
+        Building a Smarter Digital Ecosystem.
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+        An integrated business ecosystem across technology, digital products, and innovative services.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3.5 mb-16">
+        <a href="#about" class="px-7 py-3.5 rounded-full bg-accent hover:bg-accent-hover text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/25">
+          Discover CZ Group
+        </a>
+        <a href="#business" class="px-7 py-3.5 rounded-full bg-slatebg hover:bg-slate-200/80 text-navy border border-slate-200 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+          Explore Our Business
+        </a>
+      </div>
+
+      <!-- 4 Clickable Ecosystem Pillars -->
+      <div class="bg-navy rounded-3xl p-5 sm:p-7 shadow-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+        <button onclick="openBusinessModal('product')" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all hover:-translate-y-0.5 text-left">
+          <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-skyaccent mb-1.5">01 &bull; Technology</span>
+          <div class="text-white font-semibold text-base flex items-center justify-between">
+            CZID PRODUCT
+            <span class="opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all">&rarr;</span>
+          </div>
+        </button>
+        <button onclick="openBusinessModal('digital')" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all hover:-translate-y-0.5 text-left">
+          <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-skyaccent mb-1.5">02 &bull; Digital</span>
+          <div class="text-white font-semibold text-base flex items-center justify-between">
+            CZID DIGITAL
+            <span class="opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all">&rarr;</span>
+          </div>
+        </button>
+        <button onclick="openBusinessModal('server')" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all hover:-translate-y-0.5 text-left">
+          <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-skyaccent mb-1.5">03 &bull; Infrastructure</span>
+          <div class="text-white font-semibold text-base flex items-center justify-between">
+            CZID SERVER
+            <span class="opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all">&rarr;</span>
+          </div>
+        </button>
+        <button onclick="openBusinessModal('trip')" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all hover:-translate-y-0.5 text-left">
+          <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-skyaccent mb-1.5">04 &bull; Travel</span>
+          <div class="text-white font-semibold text-base flex items-center justify-between">
+            CZ TRIP
+            <span class="opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all">&rarr;</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT US -->
+  <section id="about" class="py-20 sm:py-24 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">About Us</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-4">Identitas & Filosofi CZ Group</h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          CZ Group merupakan ekosistem bisnis yang berfokus pada pengembangan produk teknologi, distribusi produk digital, layanan berbasis teknologi, serta pengembangan solusi digital yang terintegrasi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <!-- Company Overview, Our Story & Business Philosophy -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-8 shadow-soft">
+          <h3 class="text-xl font-bold text-navy mb-3">Company Overview & Our Story</h3>
+          <p class="text-slate-600 leading-relaxed mb-7">
+            Didirikan pada tahun <strong class="text-navy">2026</strong>, <strong class="text-navy">CZ</strong> dibangun dengan visi menghadirkan akses teknologi dan produk digital secara lebih mudah, profesional, dan terpercaya. Melalui sinergi antar lini bisnis, kami terus membangun fondasi operasional yang modern dan adaptif terhadap perkembangan industri digital.
+          </p>
+          <h3 class="text-xl font-bold text-navy mb-3">Business Philosophy</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Kami meyakini bahwa teknologi terbaik adalah teknologi yang mudah diakses, didukung pelayanan yang terstruktur, serta memberikan nilai jangka panjang bagi pelanggan maupun mitra bisnis.
+          </p>
+        </div>
+
+        <!-- Vision & Mission -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-8 shadow-soft">
+          <h3 class="text-xl font-bold text-navy mb-3">Visi</h3>
+          <p class="text-slate-600 leading-relaxed mb-7">
+            Menjadi ekosistem bisnis teknologi dan digital yang berkembang secara berkelanjutan serta memberikan nilai melalui inovasi dan layanan.
+          </p>
+          <h3 class="text-xl font-bold text-navy mb-3">Misi</h3>
+          <ul class="space-y-3 text-slate-700 text-sm sm:text-base">
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></span>
+              <span>Mengembangkan distribusi produk teknologi.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></span>
+              <span>Memperluas akses produk dan layanan digital.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></span>
+              <span>Meningkatkan kualitas pelayanan.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></span>
+              <span>Membangun sistem operasional yang terintegrasi.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-accent mt-2 shrink-0"></span>
+              <span>Mengembangkan peluang bisnis dan kolaborasi.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4 Company Values -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-soft">
+          <h4 class="text-base font-bold text-navy mb-1.5">Innovation</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Terus mengembangkan pendekatan baru di sektor teknologi dan digital.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-soft">
+          <h4 class="text-base font-bold text-navy mb-1.5">Reliability</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Menjaga konsistensi kualitas layanan dan kejelasan informasi perusahaan.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-soft">
+          <h4 class="text-base font-bold text-navy mb-1.5">Accessibility</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Menghadirkan akses teknologi dan layanan digital yang lebih mudah dijangkau.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-soft">
+          <h4 class="text-base font-bold text-navy mb-1.5">Professionalism</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Mengelola setiap lini bisnis dengan standar kerja yang rapi dan terarah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OUR BUSINESS -->
+  <section id="business" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-14">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">Our Business</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-4">Empat Lini Bisnis Terintegrasi</h2>
+        <p class="text-slate-600 text-base sm:text-lg">Setiap unit usaha di bawah naungan CZ Group memiliki fokus strategis untuk saling melengkapi dalam satu ekosistem.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- CZID PRODUCT -->
+        <div class="bg-white border border-slate-200 hover:border-accent rounded-3xl p-8 sm:p-9 shadow-soft hover:shadow-card transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/>
+              </svg>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-wider text-skyaccent mb-1.5">Apple & Consumer Technology</div>
+            <h3 class="text-2xl font-bold text-navy mb-3">CZID PRODUCT</h3>
+            <p class="text-slate-600 leading-relaxed mb-7">
+              Berfokus pada produk Apple, aksesoris, konsultasi produk, pemeliharaan, bantuan teknis, serta pengelolaan stok produk teknologi konsumen.
+            </p>
+          </div>
+          <button onclick="openBusinessModal('product')" class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all w-fit">
+            Lihat Detail Lini Bisnis <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- CZID DIGITAL -->
+        <div class="bg-white border border-slate-200 hover:border-accent rounded-3xl p-8 sm:p-9 shadow-soft hover:shadow-card transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-wider text-skyaccent mb-1.5">Digital Products & Services</div>
+            <h3 class="text-2xl font-bold text-navy mb-3">CZID DIGITAL</h3>
+            <p class="text-slate-600 leading-relaxed mb-7">
+              Berfokus pada distribusi langganan digital, aplikasi produktivitas, perangkat kreatif, hiburan, aplikasi berbasis AI, dan layanan akun digital.
+            </p>
+          </div>
+          <button onclick="openBusinessModal('digital')" class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all w-fit">
+            Lihat Detail Lini Bisnis <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- CZID SERVER -->
+        <div class="bg-white border border-slate-200 hover:border-accent rounded-3xl p-8 sm:p-9 shadow-soft hover:shadow-card transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-wider text-skyaccent mb-1.5">Infrastructure & Operations</div>
+            <h3 class="text-2xl font-bold text-navy mb-3">CZID SERVER</h3>
+            <p class="text-slate-600 leading-relaxed mb-7">
+              Berfokus pada pengelolaan akun digital, operasional server, pemeliharaan sistem, infrastruktur digital, serta dukungan teknis operasional.
+            </p>
+          </div>
+          <button onclick="openBusinessModal('server')" class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all w-fit">
+            Lihat Detail Lini Bisnis <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- CZ TRIP -->
+        <div class="bg-white border border-slate-200 hover:border-accent rounded-3xl p-8 sm:p-9 shadow-soft hover:shadow-card transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-wider text-skyaccent mb-1.5">Travel & Digital Support</div>
+            <h3 class="text-2xl font-bold text-navy mb-3">CZ TRIP</h3>
+            <p class="text-slate-600 leading-relaxed mb-7">
+              Lini layanan perjalanan yang menyediakan pendampingan perjalanan, informasi destinasi, dukungan perjalanan digital, serta bantuan perjalanan internasional.
+            </p>
+          </div>
+          <button onclick="openBusinessModal('trip')" class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all w-fit">
+            Lihat Detail Lini Bisnis <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OUR SERVICES (2x2 Matrix) -->
+  <section id="services" class="py-20 sm:py-24 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">Our Services</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-4">Ringkasan Layanan Utama</h2>
+        <p class="text-slate-600 text-base sm:text-lg">Gambaran cakupan layanan operasional di seluruh lini bisnis CZ Group.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-soft">
+          <h4 class="text-lg font-bold text-navy mb-4">CZID PRODUCT</h4>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Apple iPhone Series</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Apple Product Distribution & Accessories</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Apple Product Consultation</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Product Maintenance & Technical Assistance</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Product Stock Management</li>
+          </ul>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-soft">
+          <h4 class="text-lg font-bold text-navy mb-4">CZID DIGITAL</h4>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Digital Subscription & Premium Application</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Productivity Tools & Creative Applications</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Entertainment Platforms</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>AI-Based Applications</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Digital Account Services</li>
+          </ul>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-soft">
+          <h4 class="text-lg font-bold text-navy mb-4">CZID SERVER</h4>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Digital Account Management</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Server Operations & System Maintenance</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Digital Infrastructure</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Technical Operations</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Account Management Solutions</li>
+          </ul>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-soft">
+          <h4 class="text-lg font-bold text-navy mb-4">CZ TRIP</h4>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Travel Assistance</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Travel Information</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Digital Travel Support</li>
+            <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>International Travel Assistance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OUR ACHIEVEMENTS (Deep Navy Section) -->
+  <section id="achievements" class="py-20 sm:py-24 bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-14">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-skyaccent bg-skyaccent/15 px-3.5 py-1.5 rounded-full mb-4">Our Achievements</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">Pencapaian Perusahaan</h2>
+        <p class="text-slate-400 text-base sm:text-lg">Statistik resmi yang merepresentasikan kepercayaan pengguna terhadap ekosistem CZ Group.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div class="bg-white/5 border border-white/10 rounded-3xl py-12 px-8 text-center">
+          <div class="text-5xl sm:text-6xl font-bold tracking-tight text-white mb-2">500+</div>
+          <div class="text-skyaccent font-medium text-base sm:text-lg">Pengguna Produk Apple</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-3xl py-12 px-8 text-center">
+          <div class="text-5xl sm:text-6xl font-bold tracking-tight text-white mb-2">16.000+</div>
+          <div class="text-skyaccent font-medium text-base sm:text-lg">Pengguna Bulanan Produk Digital</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR TEAM -->
+  <section id="team" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-14">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">Our Team</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-4">Struktur Organisasi CZ Group</h2>
+        <p class="text-slate-600 text-base sm:text-lg">Posisi inti yang menggerakkan pengembangan bisnis, operasional, dan layanan pelanggan. Nama anggota dapat diperbarui melalui konfigurasi website.</p>
+      </div>
+
+      <div id="teamContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- 8. BUSINESS DEVELOPMENT -->
+  <section id="development" class="py-20 sm:py-24 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">Business Development</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-4">Arah Pengembangan & Kolaborasi</h2>
+        <p class="text-slate-600 text-base sm:text-lg">Strategi CZ Group dalam memperluas skala operasional dan membangun kemitraan jangka panjang.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-soft">
+          <h3 class="text-xl font-bold text-navy mb-3">Ekspansi Layanan</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Memperluas jangkauan distribusi produk teknologi dan layanan digital secara terstruktur ke berbagai segmen pengguna.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-soft">
+          <h3 class="text-xl font-bold text-navy mb-3">Inovasi Produk & Sistem</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Meningkatkan integrasi sistem operasional internal serta mengoptimalkan efisiensi layanan lintas unit usaha.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-soft">
+          <h3 class="text-xl font-bold text-navy mb-3">Peluang Kerja Sama</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">Membuka ruang kolaborasi strategis dengan mitra bisnis, penyedia teknologi, dan pihak yang memiliki visi sejalan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section id="faq" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">FAQ</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy">Pertanyaan Umum</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy hover:text-accent transition-colors">
+            <span>Apa itu CZ Group?</span>
+            <span class="faq-sign text-xl font-normal text-slate-400">+</span>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base">
+            <p class="pb-5 leading-relaxed">CZ Group adalah ekosistem bisnis yang berdiri pada tahun 2026 dengan fokus pada produk teknologi, distribusi produk digital, infrastruktur layanan, dan solusi perjalanan digital.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy hover:text-accent transition-colors">
+            <span>Apa saja lini bisnis di bawah naungan CZ Group?</span>
+            <span class="faq-sign text-xl font-normal text-slate-400">+</span>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base">
+            <p class="pb-5 leading-relaxed">Saat ini terdapat empat lini bisnis utama: CZID Product, CZID Digital, CZID Server, dan CZ Trip.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy hover:text-accent transition-colors">
+            <span>Apakah website ini adalah toko online?</span>
+            <span class="faq-sign text-xl font-normal text-slate-400">+</span>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base">
+            <p class="pb-5 leading-relaxed">Tidak. Website ini merupakan pusat informasi resmi (Official Corporate Website) untuk memperkenalkan identitas perusahaan, visi misi, dan lini bisnis CZ Group.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between font-semibold text-navy hover:text-accent transition-colors">
+            <span>Bagaimana cara menghubungi tim CZ Group untuk kerja sama?</span>
+            <span class="faq-sign text-xl font-normal text-slate-400">+</span>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base">
+            <p class="pb-5 leading-relaxed">Anda dapat menghubungi kami melalui bagian Contact menggunakan tombol salin informasi untuk WhatsApp Customer Service, Business Inquiry, atau Partnership Inquiry.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CONTACT -->
+  <section id="contact" class="py-20 sm:py-24 bg-slatebg">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-14">
+        <div class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">Contact</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy mb-4">Hubungi CZ Group</h2>
+        <p class="text-slate-600 text-base sm:text-lg">Saluran komunikasi resmi untuk layanan pelanggan, informasi bisnis, dan kemitraan.</p>
+      </div>
+
+      <div id="contactContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- 11. FOOTER -->
+  <footer class="bg-navy-dark text-slate-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-6">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-skyaccent to-accent text-white flex items-center justify-center text-xs font-extrabold">CZ</span>
+            <h3 class="text-white text-xl font-bold tracking-tight">CZ GROUP</h3>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            <strong class="text-white">“Technology. Digital. Innovation.”</strong><br />
+            Building a smarter digital ecosystem through integrated technology, digital products, and reliable services.
+          </p>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-white text-sm font-semibold mb-4">Navigasi</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#business" class="hover:text-white transition-colors">Our Business</a></li>
+            <li><a href="#achievements" class="hover:text-white transition-colors">Achievements</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3">
+          <h4 class="text-white text-sm font-semibold mb-4">Lini Bisnis</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="openBusinessModal('product')" class="hover:text-white transition-colors">CZID Product</button></li>
+            <li><button onclick="openBusinessModal('digital')" class="hover:text-white transition-colors">CZID Digital</button></li>
+            <li><button onclick="openBusinessModal('server')" class="hover:text-white transition-colors">CZID Server</button></li>
+            <li><button onclick="openBusinessModal('trip')" class="hover:text-white transition-colors">CZ Trip</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>&copy; 2026 CZ Group. All rights reserved.</span>
+        <span>Official Corporate Website</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BUSINESS DETAIL MODAL -->
+  <div id="bizModal" class="modal-backdrop fixed inset-0 z-[2000] hidden items-center justify-center bg-navy-dark/75 backdrop-blur-sm p-5">
+    <div class="modal-panel relative bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-7 sm:p-10 shadow-2xl">
+      <button onclick="closeBusinessModal()" aria-label="Tutup" class="absolute top-6 right-6 w-9 h-9 rounded-full border border-slate-200 hover:bg-slate-100 text-navy flex items-center justify-center text-xl transition-colors">
+        &times;
+      </button>
+      <div id="modalTag" class="inline-flex text-xs font-bold uppercase tracking-[0.12em] text-accent bg-accent/10 px-3.5 py-1.5 rounded-full mb-4">Business Unit</div>
+      <h2 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-navy mb-3">Title</h2>
+      <p id="modalDesc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6"></p>
+      <ul id="modalList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></ul>
+      <div class="text-xs text-slate-500 bg-slatebg border-l-4 border-accent px-4 py-3 rounded-lg">
+        Informasi di atas merupakan gambaran lini bisnis dan arah pengembangan layanan resmi CZ Group.
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIGURATION & INTERACTIVITY SCRIPT -->
+  <script>
+    /* ==========================================================
+       KONFIGURASI UTAMA CZ GROUP (MUDAH DIPERBARUI)
+       ========================================================== */
+    const CZ_CONFIG = {
+      team: [
+        { role: "Business Development", name: "Dapat Diperbarui" },
+        { role: "Sales & Business Development Control", name: "Dapat Diperbarui" },
+        { role: "Business Development & Evaluation", name: "Dapat Diperbarui" },
+        { role: "Cybersecurity Control", name: "Dapat Diperbarui" },
+        { role: "Server Operations Control", name: "Dapat Diperbarui" },
+        { role: "Administration & Management Control", name: "Dapat Diperbarui" },
+        { role: "Customer Service & Operations", name: "Dapat Diperbarui" }
+      ],
+      contacts: [
+        {
+          title: "Layanan & Partnership",
+          subtitle: "WhatsApp Official",
+          value: "+56 9 7936 0817",
+          raw: "+56979360817",
+          href: "https://wa.me/56979360817",
+          linkLabel: "Chat WhatsApp",
+          copyLabel: "Salin Nomor"
+        },
+        {
+          title: "Sales",
+          subtitle: "WhatsApp Official",
+          value: "+62 838-9767-1530",
+          raw: "+6283897671530",
+          href: "https://wa.me/6283897671530",
+          linkLabel: "Chat WhatsApp",
+          copyLabel: "Salin Nomor"
+        },
+        {
+          title: "Customer Service",
+          subtitle: "WhatsApp Official",
+          value: "+62 853-6601-7929",
+          raw: "+6285366017929",
+          href: "https://wa.me/6285366017929",
+          linkLabel: "Chat WhatsApp",
+          copyLabel: "Salin Nomor"
+        },
+        {
+          title: "Instagram Utama",
+          subtitle: "Official Account",
+          value: "@Czidofficial",
+          raw: "@Czidofficial",
+          href: "https://instagram.com/Czidofficial",
+          linkLabel: "Buka Instagram",
+          copyLabel: "Salin Akun"
+        },
+        {
+          title: "Instagram Kedua",
+          subtitle: "Official Account",
+          value: "@Czidofficial2",
+          raw: "@Czidofficial2",
+          href: "https://instagram.com/Czidofficial2",
+          linkLabel: "Buka Instagram",
+          copyLabel: "Salin Akun"
+        },
+        {
+          title: "TikTok Official",
+          subtitle: "Digital Store",
+          value: "@cziddigitalstore",
+          raw: "@cziddigitalstore",
+          href: "https://www.tiktok.com/@cziddigitalstore",
+          linkLabel: "Buka TikTok",
+          copyLabel: "Salin Akun"
+        }
+      ],
+      businessUnits: {
+        product: {
+          tag: "Apple & Consumer Technology",
+          title: "CZID PRODUCT",
+          desc: "Berfokus pada penyediaan produk Apple dan kebutuhan teknologi konsumen dengan pendampingan konsultatif dan pengelolaan stok yang terstruktur.",
+          items: [
+            "Apple iPhone Series",
+            "Apple Product Distribution",
+            "Apple Accessories",
+            "Apple Product Consultation",
+            "Product Maintenance",
+            "Technical Assistance",
+            "Product Stock Management"
+          ]
+        },
+        digital: {
+          tag: "Digital Products & Services",
+          title: "CZID DIGITAL",
+          desc: "Berfokus pada distribusi produk dan layanan digital untuk mendukung produktivitas, kreativitas, hiburan, dan pemanfaatan teknologi AI.",
+          items: [
+            "Digital Subscription",
+            "Premium Application",
+            "Productivity Tools",
+            "Creative Applications",
+            "Entertainment Platforms",
+            "AI-Based Applications",
+            "Digital Account Services"
+          ]
+        },
+        server: {
+          tag: "Infrastructure & Operations",
+          title: "CZID SERVER",
+          desc: "Berfokus pada infrastruktur dan pengelolaan layanan digital guna menjaga stabilitas operasional dan manajemen akun secara terintegrasi.",
+          items: [
+            "Digital Account Management",
+            "Server Operations",
+            "System Maintenance",
+            "Digital Infrastructure",
+            "Technical Operations",
+            "Account Management Solutions"
+          ]
+        },
+        trip: {
+          tag: "Travel & Digital Support",
+          title: "CZ TRIP",
+          desc: "Lini layanan perjalanan yang membantu kebutuhan informasi serta dukungan digital untuk perjalanan domestik maupun internasional.",
+          items: [
+            "Travel Assistance",
+            "Travel Information",
+            "Digital Travel Support",
+            "International Travel Assistance"
+          ]
+        }
+      }
+    };
+
+    // Toast Notification helper (no alert())
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    // Safe Clipboard Copy helper using execCommand
+    function copyContact(value, label) {
+      const textarea = document.createElement("textarea");
+      textarea.value = value;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} disalin.`);
+      } catch (err) {
+        showToast(`${label}: ${value}`);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Dynamically render Team section
+    const teamContainer = document.getElementById("teamContainer");
+    CZ_CONFIG.team.forEach((member, idx) => {
+      const card = document.createElement("div");
+      card.className = "bg-white border border-slate-200 hover:border-accent rounded-2xl p-6 shadow-soft transition-all";
+      card.innerHTML = `
+        <div class="text-xs font-semibold text-skyaccent uppercase tracking-wider mb-1.5">Posisi ${String(idx + 1).padStart(2, '0')}</div>
+    // Dynamically render Contact cards with direct links & copy buttons
+    const contactContainer = document.getElementById("contactContainer");
+    CZ_CONFIG.contacts.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "bg-white border border-slate-200 hover:border-accent rounded-2xl p-7 shadow-soft hover:shadow-card transition-all flex flex-col justify-between gap-5";
+      card.innerHTML = `
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-skyaccent mb-1">${item.subtitle}</div>
+          <h4 class="text-base font-bold text-navy mb-1.5">${item.title}</h4>
+          <p class="text-sm sm:text-base text-slate-700 font-semibold">${item.value}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">
+          <a href="${item.href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-navy hover:bg-accent text-white text-xs font-semibold transition-colors">
+            ${item.linkLabel} &rarr;
+          </a>
+          <button type="button" onclick="copyContact('${item.raw}', '${item.title}')" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-slatebg hover:bg-slate-200/80 text-navy border border-slate-200 text-xs font-semibold transition-colors">
+            ${item.copyLabel}
+          </button>
+        </div>
+      `;
+      contactContainer.appendChild(card);
+    });
+
+    // Business Detail Modal handlers
+    const bizModal = document.getElementById("bizModal");
+    function openBusinessModal(key) {
+      const data = CZ_CONFIG.businessUnits[key];
+      if (!data) return;
+      document.getElementById("modalTag").textContent = data.tag;
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalDesc").textContent = data.desc;
+
+      const list = document.getElementById("modalList");
+      list.innerHTML = "";
+      data.items.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "bg-slatebg border border-slate-200 px-4 py-3 rounded-xl text-sm font-medium text-navy";
+        li.textContent = item;
+        list.appendChild(li);
+      });
+
+      bizModal.classList.remove("hidden");
+      bizModal.classList.add("flex");
+      requestAnimationFrame(() => bizModal.classList.add("open"));
+    }
+
+    function closeBusinessModal() {
+      bizModal.classList.remove("open");
+      setTimeout(() => {
+        bizModal.classList.add("hidden");
+        bizModal.classList.remove("flex");
+      }, 200);
+    }
+
+    bizModal.addEventListener("click", (e) => {
+      if (e.target === bizModal) closeBusinessModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !bizModal.classList.contains("hidden")) {
+        closeBusinessModal();
+      }
+    });
+
+    // Mobile Hamburger Menu
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    hamburgerBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const item = trigger.parentElement;
+        const isOpen = item.classList.toggle("open");
+        trigger.querySelector(".faq-sign").textContent = isOpen ? "−" : "+";
+      });
+    });
+  </script>
+</body>
+</html>
